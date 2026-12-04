@@ -1,31 +1,22 @@
 class Solution {
 public:
     int trap(vector<int>& height) {
-        int l = 0;
-        int r = height.size()-1;
+        int l = 0, r = height.size()-1;
+        int left = height[l], right = height[r];
+        int res = 0;
 
-        int leftMax = height[l];
-        int rightMax = height[r];
-
-        int longest = 0;
         while(l < r) {
-            if(leftMax < rightMax) {
+            if(left < right) {
                 l++;
-                if(height[l] < leftMax) {
-                    longest += leftMax - height[l];
-                } else {
-                    leftMax = height[l];
-                }
+                left = max(left, height[l]);
+                res += left - height[l];
             } else {
                 r--;
-                if(height[r] < rightMax) {
-                    longest += rightMax - height[r];
-                } else {
-                    rightMax = height[r];
-                }
+                right = max(right, height[r]);
+                res += right - height[r];
             }
         }
 
-        return longest;
+        return res;
     }
 };
