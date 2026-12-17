@@ -1,11 +1,17 @@
 class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        auto it = lower_bound(nums.begin(), nums.end(), target);
+        int l = 0;
+        int r = nums.size();
 
-        if(it == nums.end() || *it != target) {
-            return -1;
+        while(l < r) {
+            int m = l+(r-l)/2;
+
+            if(nums[m] < target) l = m+1;
+            else if(nums[m] > target) r = m;
+            else return m;
         }
-        return distance(nums.begin(), it);
+
+        return -1;
     }
 };
