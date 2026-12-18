@@ -1,19 +1,32 @@
 class TimeMap {
 public:
-    unordered_map<string, map<int, string>> mp;
+    unordered_map<string, vector<pair<int, string>>> mp;
     TimeMap() {}
     
     void set(string key, string value, int timestamp) {
-        mp[key][timestamp] = value;
+        mp[key].push_back({timestamp, value});
     }
     
     string get(string key, int timestamp) {
-        auto it = mp[key].upper_bound(timestamp);
+        int l = 0;
+        int r = mp[key].size();
 
-        if(it == mp[key].begin()) {
-            return "";
-        } else {
-            return prev(it)->second;
+        string potential = "";
+
+        while(l < r) {
+            int m = l+(r-l)/2;
+            auto [time, str] = mp[key][m];
+
+            if(time == timestamp) {
+                return str;
+            } else if(time < timestamp) {
+                potential = str;
+                l = m+1;
+            } else {
+                r = m;
+            }
         }
+
+        return potential;
     }
 };
