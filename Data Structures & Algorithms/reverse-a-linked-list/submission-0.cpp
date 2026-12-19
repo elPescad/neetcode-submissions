@@ -12,12 +12,9 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode* dummyHead = new ListNode();
-        dummyHead->next = head;
-        ListNode* curr = dummyHead->next;
+        ListNode* curr = head;
         ListNode* prev = nullptr;
-
-        while(curr != nullptr) {
+        while(curr) {
             ListNode* next = curr->next;
             curr->next = prev;
             prev = curr;
